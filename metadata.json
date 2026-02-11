@@ -1,0 +1,8 @@
+{
+  "name": "Bizbize",
+  "description": "sohbet uygulaması",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

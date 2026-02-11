@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StitchSecure">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b1217">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://api.dicebear.com/7.x/shapes/svg?seed=stitch&backgroundColor=0088cc">
+  
+  <title>StitchSecure - Güvenli İletişim</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0088cc',
+            'background-dark': '#0b1217',
+            'surface-dark': '#16252d',
+            'stitch-green': '#00ed64',
+            'stitch-blue': '#0068ff',
+            'stitch-border': 'rgba(255, 255, 255, 0.05)'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top);
+      --sab: env(safe-area-inset-bottom);
+    }
+    body {
+      background-color: #0b1217;
+      color: #e1e7ec;
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      padding-top: var(--sat);
+      padding-bottom: var(--sab);
+      margin: 0;
+    }
+    #root { height: 100%; width: 100%; }
+    * { -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea { user-select: text; }
+
+    /* Özel Kaydırma Çubuğu */
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+    /* Nabız Animasyonu */
+    @keyframes pulse-security {
+      0% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(0, 136, 204, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0); }
+    }
+    .security-pulse { animation: pulse-security 2s infinite; }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4",
+    "vite": "https://esm.sh/vite@^7.3.1"
+  }
+}
+</script>
+</head>
+<body class="font-sans antialiased">
+  <div id="root"></div>
+  
+  <script type="module" src="index.tsx"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // Önizleme ortamlarında origin hatasını önlemek için göreceli yol kullanıldı
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('StitchSecure Ready');
+        }).catch(err => {
+          // Servis işçisi bu ortamda desteklenmiyor veya engellenmiş olabilir, bu uygulamanın çalışmasını engellemez.
+          console.warn('Service Worker registration skipped or failed in this environment.', err.message);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
